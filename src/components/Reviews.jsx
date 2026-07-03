@@ -1,22 +1,49 @@
 import { useEffect, useRef, useState } from 'react'
 import { Star, Plus, X, Send, Loader } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { db } from '../lib/firebase'
-import { collection, getDocs, addDoc, query, orderBy } from 'firebase/firestore'
-import { supabase } from '../lib/supabase'
+import { useToast } from '../context/ToastContext'
 
 const DEFAULT_REVIEWS = [
-  { id: '1', name: 'Vikram Reddy', country: 'Germany', university: 'MSc Robotics', text: 'APS and visa checklist saved me from so many mistakes. Never needed a consultancy.', rating: 5, created_at: '2026-06-01T00:00:00Z' },
-  { id: '2', name: 'Sneha Mehta', country: 'Canada', university: 'MBA', text: 'Cost estimator with INR conversion was a game-changer. Incredibly transparent.', rating: 5, created_at: '2026-06-10T00:00:00Z' },
-  { id: '3', name: 'Arjun Krishnan', country: 'USA', university: 'MS Computer Science', text: 'Complete GRE-to-I20 roadmap. Timeline planner kept me on track. Highly recommend.', rating: 5, created_at: '2026-06-15T00:00:00Z' },
+  {
+    id: '1',
+    name: 'Vikram Reddy',
+    country: 'Germany',
+    university: 'TU Munich · MSc Robotics',
+    text: 'APS and visa checklist saved me from so many mistakes. Never needed a consultancy.',
+    rating: 5,
+  },
+  {
+    id: '2',
+    name: 'Sneha Mehta',
+    country: 'Canada',
+    university: 'UofT · MBA',
+    text: 'Cost estimator with INR conversion was a game-changer. Incredibly transparent.',
+    rating: 5,
+  },
+  {
+    id: '3',
+    name: 'Arjun Krishnan',
+    country: 'USA',
+    university: 'Georgia Tech · MS Computer Science',
+    text: 'Complete GRE-to-I20 roadmap. Timeline planner kept me on track. Highly recommend.',
+    rating: 5,
+  },
+  {
+    id: '4',
+    name: 'Priya Nair',
+    country: 'Austria',
+    university: 'TU Wien · MSc Data Science',
+    text: 'No blocked account requirement was news to me — Studytra explained the whole Austria process clearly.',
+    rating: 5,
+  },
 ]
 
 const COLORS = ['#1d3461', '#2d5498', '#b8922a', '#059669', '#0891b2', '#7c3aed', '#1d3461']
 
 export default function Reviews() {
   const ref = useRef(null)
-  const [reviews, setReviews] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [reviews, setReviews] = useState(DEFAULT_REVIEWS)
+  const [loading, setLoading] = useState(false)
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState({ name: '', country: '', university: '', text: '', rating: 5 })
   const [errors, setErrors] = useState({})
@@ -24,6 +51,7 @@ export default function Reviews() {
   const [done, setDone] = useState(false)
 
   const { user, setAuthModalOpen } = useAuth()
+  const { showInfo } = useToast()
 
   useEffect(() => {
     const obs = new IntersectionObserver(entries => {
@@ -36,39 +64,6 @@ export default function Reviews() {
     if (ref.current) obs.observe(ref.current)
     return () => obs.disconnect()
   }, [])
-
-  const fetchReviews = async () => {
-    try {
-      setLoading(true)
-      if (supabase) {
-        const { data, error } = await supabase
-          .from('reviews')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(20)
-        
-        if (!error && data && data.length > 0) {
-          setReviews(data)
-          return
-        }
-      }
-
-      const q = query(collection(db, 'reviews'), orderBy('created_at', 'desc'))
-      const snap = await getDocs(q)
-      if (!snap.empty) {
-        setReviews(snap.docs.map(d => ({ id: d.id, ...d.data() })))
-      } else {
-        setReviews(DEFAULT_REVIEWS)
-      }
-    } catch (err) {
-      console.warn('Could not load reviews from Supabase/Firestore. Using defaults.', err)
-      setReviews(DEFAULT_REVIEWS)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  useEffect(() => { fetchReviews() }, [])
 
   const validate = () => {
     const e = {}
@@ -84,33 +79,15 @@ export default function Reviews() {
     if (!user) { setAuthModalOpen(true); return }
     if (!validate()) return
     setSubmitting(true)
-
-    const newReview = {
-      name: form.name.trim(), country: form.country.trim(),
-      university: form.university.trim(), text: form.text.trim(),
-      rating: form.rating, created_at: new Date().toISOString()
-    }
-
-    const originalReviews = [...reviews]
-    setReviews(prev => [newReview, ...prev])
     setDone(true)
-    setTimeout(() => { setShowForm(false); setDone(false); setForm({ name: '', country: '', university: '', text: '', rating: 5 }) }, 1200)
-
-    try {
-      if (supabase) {
-        const { error } = await supabase.from('reviews').insert([newReview])
-        if (error) throw error
-      } else {
-        await addDoc(collection(db, 'reviews'), newReview)
-      }
-      fetchReviews()
-    } catch (err) {
-      console.error('Failed to save review:', err)
-      setReviews(originalReviews)
+    
+    setTimeout(() => {
+      showInfo('Review submission coming soon! Thank you for your feedback.')
+      setShowForm(false)
       setDone(false)
-    } finally {
+      setForm({ name: '', country: '', university: '', text: '', rating: 5 })
       setSubmitting(false)
-    }
+    }, 800)
   }
 
   const getInitials = (n) => {
