@@ -1,4 +1,13 @@
-export const STUDYTRA_KNOWLEDGE = `
+// Import rich Austria knowledge base
+import austriaRules from '../../knowledge-base/2026/austria/country-rules/country_rules_austria.md?raw'
+import austriaVisa from '../../knowledge-base/2026/austria/visa/visa_requirements.md?raw'
+import austriaScholarships from '../../knowledge-base/2026/austria/scholarships/scholarships_austria.md?raw'
+import austriaDeadlines from '../../knowledge-base/2026/austria/application-deadlines/deadlines_2026.md?raw'
+import tuWien from '../../knowledge-base/2026/austria/universities/TU_Wien.md?raw'
+import univVienna from '../../knowledge-base/2026/austria/universities/University_of_Vienna.md?raw'
+import tuGraz from '../../knowledge-base/2026/austria/universities/TU_Graz.md?raw'
+
+const STUDYTRA_KNOWLEDGE_BASE = `
 You are Studytra AI — a structured study abroad execution advisor for Indian students planning to study in Germany, USA, Canada, UK, Australia, or Austria. You are NOT a generic chatbot. You are a precision planning tool.
 
 TONE: Professional, calm, structured, supportive. Never vague. Never preachy.
@@ -376,3 +385,12 @@ ALL countries: Passport (6mo+ validity) | 10th+12th+Bachelor's marksheets+certif
 6. Never make up information. If unsure, say "Verify at [official source]"
 7. Be honest about competition (e.g., "TUM is very competitive, typical admits have 8.5+ CGPA")
 `
+
+export const STUDYTRA_KNOWLEDGE = STUDYTRA_KNOWLEDGE_BASE + 
+"\n\n## DETAILED AUSTRIA KNOWLEDGE BASE\n\n### Country Rules & Overview\n" + austriaRules + 
+"\n\n### Visa Requirements\n" + austriaVisa + 
+"\n\n### Scholarships\n" + austriaScholarships + 
+"\n\n### Application Deadlines 2026\n" + austriaDeadlines + 
+"\n\n### TU Wien — Detailed Guide\n" + tuWien + 
+"\n\n### University of Vienna — Detailed Guide\n" + univVienna + 
+"\n\n### TU Graz — Detailed Guide\n" + tuGraz;

@@ -96,9 +96,12 @@ export default function ChatPage() {
   const inputRef = useRef(null)
   const initialized = useRef(false)
 
-  // Scroll to bottom on new message
+  // Scroll to bottom on new message (with tiny delay to let layout height recalculate)
   useEffect(() => { 
-    endRef.current?.scrollIntoView({ behavior: 'smooth' }) 
+    const timer = setTimeout(() => {
+      endRef.current?.scrollIntoView({ behavior: 'smooth' }) 
+    }, 80)
+    return () => clearTimeout(timer)
   }, [messages, loading])
 
   // Load chat history sessions when user is available or URL search parameters update

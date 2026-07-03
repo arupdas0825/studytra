@@ -458,6 +458,13 @@ function ResumeTemplateView({ countryId }) {
 }
 
 /* ── Main Page Component ── */
+const TEMPLATE_LINKS = {
+  usa: 'https://docs.google.com/document/d/1w61S6h1_99m3L4X4xOQo4uE9S3q8K56y8d2dZ-k0dYg/copy',
+  canada: 'https://docs.google.com/document/d/1w61S6h1_99m3L4X4xOQo4uE9S3q8K56y8d2dZ-k0dYg/copy',
+  uk: 'https://docs.google.com/document/d/1w61S6h1_99m3L4X4xOQo4uE9S3q8K56y8d2dZ-k0dYg/copy',
+  australia: 'https://docs.google.com/document/d/1w61S6h1_99m3L4X4xOQo4uE9S3q8K56y8d2dZ-k0dYg/copy',
+}
+
 export default function ResumeFormatPage() {
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('usa')
@@ -661,25 +668,46 @@ export default function ResumeFormatPage() {
               </div>
 
               {/* View Template Button */}
-              <button
-                onClick={handleToggleTemplate}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 8,
-                  background: showTemplate
-                    ? '#f1f5f9'
-                    : `linear-gradient(135deg, ${country.color} 0%, ${country.color}cc 100%)`,
-                  color: showTemplate ? '#4A5568' : '#fff',
-                  borderRadius: 12, padding: '13px 24px',
-                  fontWeight: 700, fontSize: 14, border: 'none',
-                  boxShadow: showTemplate ? 'none' : `0 4px 16px ${country.color}30`,
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'none' }}
-              >
-                {showTemplate ? '✕ Hide Template' : '📋 View Resume Template'}
-              </button>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                <button
+                  onClick={handleToggleTemplate}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8,
+                    background: showTemplate
+                      ? '#f1f5f9'
+                      : `linear-gradient(135deg, ${country.color} 0%, ${country.color}cc 100%)`,
+                    color: showTemplate ? '#4A5568' : '#fff',
+                    borderRadius: 12, padding: '13px 24px',
+                    fontWeight: 700, fontSize: 14, border: 'none',
+                    boxShadow: showTemplate ? 'none' : `0 4px 16px ${country.color}30`,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)' }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'none' }}
+                >
+                  {showTemplate ? '✕ Hide Template' : '📋 View Resume Template'}
+                </button>
+                <a
+                  href={TEMPLATE_LINKS[activeTab]}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8,
+                    background: 'transparent',
+                    color: country.color,
+                    border: `2px solid ${country.color}`,
+                    borderRadius: 12, padding: '11px 24px',
+                    fontWeight: 700, fontSize: 14, textDecoration: 'none',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = `${country.color}08`; e.currentTarget.style.transform = 'translateY(-1px)' }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'none' }}
+                >
+                  Get ATS Template →
+                </a>
+              </div>
 
               {/* Template View — animated expand/collapse with maxHeight */}
               <div

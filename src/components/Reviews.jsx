@@ -3,6 +3,7 @@ import { Star, Plus, X, Send, Loader } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { db } from '../lib/firebase'
 import { collection, getDocs, addDoc, query, orderBy } from 'firebase/firestore'
+import { supabase } from '../lib/supabase'
 
 const DEFAULT_REVIEWS = [
   { id: '1', name: 'Vikram Reddy', country: 'Germany', university: 'MSc Robotics', text: 'APS and visa checklist saved me from so many mistakes. Never needed a consultancy.', rating: 5, created_at: '2026-06-01T00:00:00Z' },
@@ -39,6 +40,19 @@ export default function Reviews() {
   const fetchReviews = async () => {
     try {
       setLoading(true)
+      if (supabase) {
+        const { data, error } = await supabase
+          .from('reviews')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(20)
+        
+        if (!error && data && data.length > 0) {
+          setReviews(data)
+          return
+        }
+      }
+
       const q = query(collection(db, 'reviews'), orderBy('created_at', 'desc'))
       const snap = await getDocs(q)
       if (!snap.empty) {
@@ -47,7 +61,7 @@ export default function Reviews() {
         setReviews(DEFAULT_REVIEWS)
       }
     } catch (err) {
-      console.warn('Could not load reviews from Firestore. Using defaults.', err)
+      console.warn('Could not load reviews from Supabase/Firestore. Using defaults.', err)
       setReviews(DEFAULT_REVIEWS)
     } finally {
       setLoading(false)
@@ -83,7 +97,12 @@ export default function Reviews() {
     setTimeout(() => { setShowForm(false); setDone(false); setForm({ name: '', country: '', university: '', text: '', rating: 5 }) }, 1200)
 
     try {
-      await addDoc(collection(db, 'reviews'), newReview)
+      if (supabase) {
+        const { error } = await supabase.from('reviews').insert([newReview])
+        if (error) throw error
+      } else {
+        await addDoc(collection(db, 'reviews'), newReview)
+      }
       fetchReviews()
     } catch (err) {
       console.error('Failed to save review:', err)

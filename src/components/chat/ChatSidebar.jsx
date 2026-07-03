@@ -37,7 +37,7 @@ export default function ChatSidebar({
   return (
     <div style={{
       width: 300, flexShrink: 0,
-      background: 'var(--bg-secondary, rgba(15, 33, 53, 0.65))',
+      background: 'var(--bg-secondary)',
       backdropFilter: 'blur(16px)',
       borderRight: '1px solid var(--border)',
       display: 'flex', flexDirection: 'column',
@@ -327,7 +327,7 @@ export default function ChatSidebar({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        background: 'var(--navbar-bg)'
+        background: 'var(--bg-surface)'
       }}>
         {user ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%' }}>

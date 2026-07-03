@@ -124,6 +124,14 @@ const COUNTRIES = [
   },
 ]
 
+const TEMPLATE_LINKS = {
+  germany: 'https://europa.eu/europass/en/create-europass-cv',
+  austria: 'https://europa.eu/europass/en/create-europass-cv',
+  uk: 'https://www.prospects.ac.uk/careers-advice/cvs-and-cover-letters/how-to-write-a-cv',
+  canada: 'https://www.canada.ca/en/services/jobs/opportunities/student.html',
+  australia: 'https://www.seek.com.au/career-advice/article/how-to-write-a-cv',
+}
+
 export default function CVFormatPage() {
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('germany')
@@ -327,25 +335,46 @@ export default function CVFormatPage() {
               </div>
 
               {/* View Template Button */}
-              <button
-                onClick={handleToggleTemplate}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 8,
-                  background: showTemplate
-                    ? '#f1f5f9'
-                    : `linear-gradient(135deg, ${country.color} 0%, ${country.color}cc 100%)`,
-                  color: showTemplate ? '#4A5568' : '#fff',
-                  borderRadius: 12, padding: '13px 24px',
-                  fontWeight: 700, fontSize: 14, border: 'none',
-                  boxShadow: showTemplate ? 'none' : `0 4px 16px ${country.color}30`,
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'none' }}
-              >
-                {showTemplate ? '✕ Hide Template' : '📄 View CV Template'}
-              </button>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                <button
+                  onClick={handleToggleTemplate}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8,
+                    background: showTemplate
+                      ? '#f1f5f9'
+                      : `linear-gradient(135deg, ${country.color} 0%, ${country.color}cc 100%)`,
+                    color: showTemplate ? '#4A5568' : '#fff',
+                    borderRadius: 12, padding: '13px 24px',
+                    fontWeight: 700, fontSize: 14, border: 'none',
+                    boxShadow: showTemplate ? 'none' : `0 4px 16px ${country.color}30`,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)' }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'none' }}
+                >
+                  {showTemplate ? '✕ Hide Template' : '📄 View CV Template'}
+                </button>
+                <a
+                  href={TEMPLATE_LINKS[activeTab]}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8,
+                    background: 'transparent',
+                    color: country.color,
+                    border: `2px solid ${country.color}`,
+                    borderRadius: 12, padding: '11px 24px',
+                    fontWeight: 700, fontSize: 14, textDecoration: 'none',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = `${country.color}08`; e.currentTarget.style.transform = 'translateY(-1px)' }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'none' }}
+                >
+                  Get Official Template →
+                </a>
+              </div>
 
               {/* Template View — animated expand/collapse with maxHeight */}
               <div

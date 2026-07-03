@@ -86,7 +86,10 @@ export function AuthProvider({ children }) {
           dreamCountry: data.targetCountry || '',
           targetIntake: data.targetIntake || '',
           englishLevel: data.englishLevel || '',
-          budgetRange: data.budgetRange || ''
+          budgetRange: data.budgetRange || '',
+          careerGoal: data.careerGoal || '',
+          studyLanguage: data.studyLanguage || '',
+          workPreference: data.workPreference || ''
         }));
 
         return data;

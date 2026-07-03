@@ -7,7 +7,7 @@ const IS_DEV = import.meta.env.DEV
 const PROXY_URL = '/api/groq'
 const GROQ_DIRECT = 'https://api.groq.com/openai/v1/chat/completions'
 
-export async function callGroq(messages: { role: string; content: string }[]) {
+export async function callGroq(messages) {
   const profileRaw = sessionStorage.getItem('studentProfile')
   const profile = profileRaw ? JSON.parse(profileRaw) : null
 
@@ -22,6 +22,7 @@ STUDENT PROFILE — personalize every response:
 - Target Country: ${profile.dreamCountry || 'Germany'}
 - Target Intake: ${profile.targetIntake || 'Winter 2028'}
 - English Level: ${profile.englishLevel || 'Advanced'}
+- Study Language Preference: ${profile.studyLanguage || 'unknown'}
 - Career Goal: ${profile.careerGoal || 'unknown'}
 - Work Preference: ${profile.workPreference || 'unknown'}
 ` : ''
@@ -87,7 +88,7 @@ You are Studytra AI — an expert study abroad advisor for Indian students going
   return text
 }
 
-export function parsePlanLock(text: string) {
+export function parsePlanLock(text) {
   const match = text.match(/PLAN_LOCKED:(\{.*?\})/s)
   if (!match) return { cleanText: text, plan: null }
   let plan = null

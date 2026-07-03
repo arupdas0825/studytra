@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
-import { User, Save, RefreshCw, GraduationCap, MapPin, Globe } from 'lucide-react'
+import { User, Save, RefreshCw, GraduationCap, MapPin, Globe, Layers } from 'lucide-react'
 
 export default function ProfilePage() {
   const { user, userProfile, saveOnboardingData } = useAuth()
@@ -21,7 +21,10 @@ export default function ProfilePage() {
     targetDegree: '',
     targetIntake: '',
     englishLevel: '',
-    budgetRange: ''
+    budgetRange: '',
+    careerGoal: '',
+    studyLanguage: '',
+    workPreference: ''
   })
 
   // Load profile values on mount/load
@@ -40,7 +43,10 @@ export default function ProfilePage() {
         targetDegree: userProfile.targetDegree || '',
         targetIntake: userProfile.targetIntake || '',
         englishLevel: userProfile.englishLevel || '',
-        budgetRange: userProfile.budgetRange || ''
+        budgetRange: userProfile.budgetRange || '',
+        careerGoal: userProfile.careerGoal || '',
+        studyLanguage: userProfile.studyLanguage || '',
+        workPreference: userProfile.workPreference || ''
       })
     }
   }, [userProfile])
@@ -371,6 +377,87 @@ export default function ProfilePage() {
                     background: '#FAFAF8'
                   }}
                 />
+              </div>
+            </div>
+          </div>
+
+          <hr style={{ border: 'none', borderTop: '1px solid rgba(15, 23, 42, 0.06)' }} />
+
+          {/* Section 4: Career & Language Preferences */}
+          <div>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0F172A', marginBottom: 18, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Layers size={16} color="#2563EB" /> Career & Preferences
+            </h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748B' }}>Career Goal</label>
+                <select 
+                  name="careerGoal"
+                  value={formData.careerGoal}
+                  onChange={handleChange}
+                  style={{
+                    padding: '12px 16px',
+                    borderRadius: 12,
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                    outline: 'none',
+                    fontSize: '0.9rem',
+                    color: '#0F172A',
+                    background: '#FAFAF8'
+                  }}
+                >
+                  <option value="">Select Goal</option>
+                  <option value="Software Engineer">Software Engineer 💻</option>
+                  <option value="AI / ML Engineer">AI / ML Engineer 🤖</option>
+                  <option value="Data Scientist">Data Scientist 📊</option>
+                  <option value="Cybersecurity">Cybersecurity 🔐</option>
+                  <option value="Biotechnology Researcher">Biotechnology Researcher 🧬</option>
+                  <option value="Academic Research">Academic Research 🔬</option>
+                  <option value="Other">Other ✏__</option>
+                </select>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748B' }}>Preferred Study Language</label>
+                <select 
+                  name="studyLanguage"
+                  value={formData.studyLanguage}
+                  onChange={handleChange}
+                  style={{
+                    padding: '12px 16px',
+                    borderRadius: 12,
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                    outline: 'none',
+                    fontSize: '0.9rem',
+                    color: '#0F172A',
+                    background: '#FAFAF8'
+                  }}
+                >
+                  <option value="">Select Language</option>
+                  <option value="English">English 🇬🇧</option>
+                  <option value="German">German 🇩🇪</option>
+                  <option value="Both">Both 🔀</option>
+                </select>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748B' }}>Work Preference</label>
+                <select 
+                  name="workPreference"
+                  value={formData.workPreference}
+                  onChange={handleChange}
+                  style={{
+                    padding: '12px 16px',
+                    borderRadius: 12,
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                    outline: 'none',
+                    fontSize: '0.9rem',
+                    color: '#0F172A',
+                    background: '#FAFAF8'
+                  }}
+                >
+                  <option value="">Select Work Preference</option>
+                  <option value="Study Only">Study Only 📚</option>
+                  <option value="Study + Part-time Job">Study + Part-time Job 💼</option>
+                  <option value="PR Focused">PR Focused 🌐</option>
+                </select>
               </div>
             </div>
           </div>

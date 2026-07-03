@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 function renderMarkdown(text) {
   if (!text) return ''
@@ -149,6 +149,13 @@ function renderInline(text) {
 
 export default function MessageBubble({ message }) {
   const isUser = message.role === 'user'
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(message.content)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
 
   if (isUser) {
     return (
@@ -192,6 +199,21 @@ export default function MessageBubble({ message }) {
         boxShadow: 'var(--shadow-md)',
         color: 'var(--text-primary)',
       }}>
+        {/* Copy Button */}
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
+          <button
+            onClick={handleCopy}
+            style={{
+              background: 'none', border: 'none', cursor: 'pointer',
+              fontSize: '0.7rem', color: 'var(--text-tertiary)',
+              display: 'flex', alignItems: 'center', gap: 4,
+              padding: '2px 6px', borderRadius: 6,
+              transition: 'color 0.15s'
+            }}
+          >
+            {copied ? '✓ Copied' : '⎘ Copy'}
+          </button>
+        </div>
         {renderMarkdown(message.content)}
       </div>
     </div>
