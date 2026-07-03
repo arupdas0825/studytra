@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { ToastProvider } from './context/ToastContext'
 import ProtectedRoute from './components/auth/ProtectedRoute'
@@ -50,50 +51,52 @@ function AppContent() {
 
   return (
     <>
-      <Routes>
-        {/* Strictly Public Layout */}
-        <Route element={<PublicLayout />}>
-          <Route path="/"                       element={<HomePage />} />
-          <Route path="/app"                    element={<HomePage />} />
-          <Route path="/home"                   element={<HomePage />} />
-        </Route>
-        
-        {/* Strictly Protected Layout */}
-        <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-          <Route path="/chat"                   element={<ChatPage />} />
-          <Route path="/dashboard"              element={<Dashboard />} />
-          <Route path="/roadmap"                element={<RoadmapPage />} />
-          <Route path="/settings"               element={<SettingsPage />} />
-          <Route path="/profile"                element={<ProfilePage />} />
-        </Route>
-        
-        {/* Standalone Protected Page (No sidebar/top nav) */}
-        <Route path="/onboarding"             element={<ProtectedRoute><OnboardingPage /></ProtectedRoute>} />
-        
-        {/* Shared/Conditional Tools Layout */}
-        <Route element={<AuthConditionalLayout />}>
-          <Route path="/budget"                 element={<BudgetPlanner />} />
-          <Route path="/countries"              element={<UniversitiesPage />} />
-          <Route path="/universities"           element={<UniversitiesPage />} />
+      <AnimatePresence mode="wait" initial={false}>
+        <Routes location={location} key={location.pathname}>
+          {/* Strictly Public Layout */}
+          <Route element={<PublicLayout />}>
+            <Route path="/"                       element={<HomePage />} />
+            <Route path="/app"                    element={<HomePage />} />
+            <Route path="/home"                   element={<HomePage />} />
+          </Route>
           
-          <Route path="/sop"                    element={<SOPGuidePage />} />
-          <Route path="/tools/sop-guide"        element={<SOPGuidePage />} />
+          {/* Strictly Protected Layout */}
+          <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+            <Route path="/chat"                   element={<ChatPage />} />
+            <Route path="/dashboard"              element={<Dashboard />} />
+            <Route path="/roadmap"                element={<RoadmapPage />} />
+            <Route path="/settings"               element={<SettingsPage />} />
+            <Route path="/profile"                element={<ProfilePage />} />
+          </Route>
           
-          <Route path="/loan"                   element={<LoanGuidance />} />
-          <Route path="/loans"                  element={<LoanGuidance />} />
+          {/* Standalone Protected Page (No sidebar/top nav) */}
+          <Route path="/onboarding"             element={<ProtectedRoute><OnboardingPage /></ProtectedRoute>} />
           
-          <Route path="/tools/execution-guides" element={<CountryRoadmapsSection />} />
-          <Route path="/tools/cv-formats"       element={<CVFormatPage />} />
-          <Route path="/tools/resume-formats"   element={<ResumeFormatPage />} />
-        </Route>
-        
-        <Route path="*" element={
-          <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', background: 'var(--bg-primary)', color: 'var(--text-primary)', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-            <h2>404 - Page Not Found</h2>
-            <a href="/" style={{ color: 'var(--accent-primary)', marginTop: 12, fontWeight: 700 }}>Go Home</a>
-          </div>
-        } />
-      </Routes>
+          {/* Shared/Conditional Tools Layout */}
+          <Route element={<AuthConditionalLayout />}>
+            <Route path="/budget"                 element={<BudgetPlanner />} />
+            <Route path="/countries"              element={<UniversitiesPage />} />
+            <Route path="/universities"           element={<UniversitiesPage />} />
+            
+            <Route path="/sop"                    element={<SOPGuidePage />} />
+            <Route path="/tools/sop-guide"        element={<SOPGuidePage />} />
+            
+            <Route path="/loan"                   element={<LoanGuidance />} />
+            <Route path="/loans"                  element={<LoanGuidance />} />
+            
+            <Route path="/tools/execution-guides" element={<CountryRoadmapsSection />} />
+            <Route path="/tools/cv-formats"       element={<CVFormatPage />} />
+            <Route path="/tools/resume-formats"   element={<ResumeFormatPage />} />
+          </Route>
+          
+          <Route path="*" element={
+            <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', background: 'var(--bg-primary)', color: 'var(--text-primary)', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+              <h2>404 - Page Not Found</h2>
+              <a href="/" style={{ color: 'var(--accent-primary)', marginTop: 12, fontWeight: 700 }}>Go Home</a>
+            </div>
+          } />
+        </Routes>
+      </AnimatePresence>
 
       <AuthModal 
         isOpen={authModalOpen} 

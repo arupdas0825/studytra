@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, ChevronDown, Sparkles, CheckCircle2, AlertCircle, HelpCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -104,6 +105,7 @@ export default function HomePage() {
   const currentRoadmap = PREVIEW_ROADMAPS[activeTab]
 
   return (
+    <PageWrapper>
     <div style={{ overflowX: 'hidden', background: 'var(--bg-primary)' }}>
       {/* Main Content Sections */}
       <main>
@@ -500,5 +502,6 @@ export default function HomePage() {
       {/* Footer */}
       <Footer />
     </div>
+    </PageWrapper>
   )
 }

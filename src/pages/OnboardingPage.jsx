@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { useNavigate } from 'react-router-dom'
 import { User, Globe, Sparkles, Check, ArrowLeft, ArrowRight } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -151,6 +152,7 @@ export default function OnboardingPage() {
   }
 
   return (
+    <PageWrapper>
     <div className="ob-page">
       {/* Subtle Animated Background Blobs */}
       <div className="ob-bg-blobs" aria-hidden="true">
@@ -286,5 +288,6 @@ export default function OnboardingPage() {
         </div>
       </div>
     </div>
+    </PageWrapper>
   )
 }

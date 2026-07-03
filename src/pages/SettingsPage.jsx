@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { useNavigate } from 'react-router-dom'
@@ -53,6 +54,7 @@ export default function SettingsPage() {
   }
 
   return (
+    <PageWrapper>
     <div style={{
       maxWidth: 800,
       margin: '0 auto',
@@ -233,5 +235,6 @@ export default function SettingsPage() {
         @keyframes spin { 100% { transform: rotate(360deg); } }
       `}</style>
     </div>
+    </PageWrapper>
   )
 }

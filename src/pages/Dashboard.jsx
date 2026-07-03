@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { db } from '../lib/firebase'
@@ -278,6 +279,7 @@ export default function Dashboard() {
 
   // Render the full dashboard
   return (
+    <PageWrapper>
     <div style={{
       display: 'flex',
       minHeight: '100vh',
@@ -355,5 +357,6 @@ export default function Dashboard() {
         }
       `}</style>
     </div>
+    </PageWrapper>
   )
 }

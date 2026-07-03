@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Play, Sparkles } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { staggerContainer, fadeInUp, fadeInScale, floatSlow, buttonHover } from '../utils/animations'
 
 function TypewriterText({ text, active }) {
   const [displayedText, setDisplayedText] = useState('')
@@ -76,19 +78,26 @@ export default function Hero() {
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 64, alignItems: 'center' }} className="hero-grid">
 
           {/* ── LEFT COLUMN ── */}
-          <div style={{ animation: 'fadeUp 0.8s ease both' }}>
+          <motion.div
+            variants={staggerContainer}
+            initial="initial"
+            animate="animate"
+          >
 
             {/* AI Badge */}
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              background: 'rgba(255,255,255,0.80)',
-              border: '1px solid rgba(29,52,97,0.14)',
-              borderRadius: 'var(--radius-pill)',
-              padding: '6px 16px 6px 6px',
-              marginBottom: 30,
-              boxShadow: '0 2px 12px rgba(29,52,97,0.08), inset 0 1px 0 rgba(255,255,255,0.9)',
-              backdropFilter: 'blur(12px)',
-            }}>
+            <motion.div
+              variants={fadeInUp}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8,
+                background: 'rgba(255,255,255,0.80)',
+                border: '1px solid rgba(29,52,97,0.14)',
+                borderRadius: 'var(--radius-pill)',
+                padding: '6px 16px 6px 6px',
+                marginBottom: 30,
+                boxShadow: '0 2px 12px rgba(29,52,97,0.08), inset 0 1px 0 rgba(255,255,255,0.9)',
+                backdropFilter: 'blur(12px)',
+              }}
+            >
               <div style={{
                 background: 'var(--gradient-primary)',
                 borderRadius: 'var(--radius-pill)',
@@ -104,18 +113,21 @@ export default function Hero() {
               <span style={{ fontSize: '0.83rem', fontWeight: 600, color: 'var(--navy)', fontFamily: 'var(--font-ui)' }}>
                 Study Abroad Simplified
               </span>
-            </div>
+            </motion.div>
 
             {/* Headline — Playfair Display */}
-            <h1 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2.4rem, 5vw, 3.5rem)',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-              marginBottom: 22,
-            }}>
+            <motion.h1
+              variants={fadeInUp}
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(2.4rem, 5vw, 3.5rem)',
+                fontWeight: 700,
+                color: 'var(--text-primary)',
+                lineHeight: 1.12,
+                letterSpacing: '-0.02em',
+                marginBottom: 22,
+              }}
+            >
               Your Dream University.<br />
               Your Roadmap.<br />
               <span style={{
@@ -126,43 +138,50 @@ export default function Hero() {
               }}>
                 All in One Place.
               </span>
-            </h1>
+            </motion.h1>
 
             {/* Subtext */}
-            <p style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '1.02rem',
-              color: 'var(--text-secondary)',
-              maxWidth: 520,
-              marginBottom: 38,
-              lineHeight: 1.68,
-            }}>
+            <motion.p
+              variants={fadeInUp}
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: '1.02rem',
+                color: 'var(--text-secondary)',
+                maxWidth: 520,
+                marginBottom: 38,
+                lineHeight: 1.68,
+              }}
+            >
               AI-powered study abroad planning for Indian students targeting Europe, USA, Canada & more.
               Get customized roadmaps, cost calculators, and visa checklists — free.
-            </p>
+            </motion.p>
 
             {/* CTA Buttons */}
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 44 }}>
-              <button
+            <motion.div
+              variants={fadeInUp}
+              style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 44 }}
+            >
+              <motion.button
                 onClick={handleStartPlanning}
                 className="btn btn-lg btn-pill"
+                whileHover={{ y: -3, boxShadow: '0 8px 28px rgba(29,52,97,0.38), 0 1px 0 rgba(255,255,255,0.12) inset' }}
+                whileTap={{ scale: 0.97 }}
                 style={{
                   background: 'var(--gradient-primary)',
                   color: '#fff',
                   border: 'none',
                   boxShadow: '0 4px 18px rgba(29,52,97,0.32), 0 1px 0 rgba(255,255,255,0.12) inset',
                   display: 'inline-flex', alignItems: 'center', gap: 8,
-                  transition: 'all 0.25s cubic-bezier(0.16,1,0.3,1)',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(29,52,97,0.38), 0 1px 0 rgba(255,255,255,0.12) inset' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 4px 18px rgba(29,52,97,0.32), 0 1px 0 rgba(255,255,255,0.12) inset' }}
               >
                 Start Planning Free <ArrowRight size={16} />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 onClick={() => document.querySelector('#countries')?.scrollIntoView({ behavior: 'smooth' })}
                 className="btn btn-lg btn-pill"
+                whileHover={{ y: -2, background: 'rgba(255,255,255,0.96)' }}
+                whileTap={{ scale: 0.97 }}
                 style={{
                   background: 'rgba(255,255,255,0.80)',
                   color: 'var(--navy)',
@@ -170,15 +189,12 @@ export default function Hero() {
                   backdropFilter: 'blur(12px)',
                   boxShadow: '0 2px 10px rgba(26,20,8,0.06), inset 0 1px 0 rgba(255,255,255,0.9)',
                   display: 'inline-flex', alignItems: 'center', gap: 8,
-                  transition: 'all 0.25s ease',
                 }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = 'rgba(255,255,255,0.96)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.background = 'rgba(255,255,255,0.80)' }}
               >
                 <Play size={13} fill="var(--navy)" color="var(--navy)" />
                 Explore Destinations
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
 
             {/* Trust badges */}
             <div style={{
@@ -196,10 +212,15 @@ export default function Hero() {
                 </span>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* ── RIGHT COLUMN — Cycling Feature Cards ── */}
-          <div style={{ animation: 'fadeUp 0.8s 0.2s ease both' }} className="hero-mockup-col">
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="hero-mockup-col"
+          >
             <div className="hero-feature-cards">
 
               {/* Card 1: AI Chat Demo */}
@@ -321,16 +342,12 @@ export default function Hero() {
                 />
               ))}
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>
 
       <style>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(28px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
         @media (max-width: 860px) {
           .hero-grid { grid-template-columns: 1fr !important; gap: 48px; }
           .hero-mockup-col { display: flex; flex-direction: column; align-items: center; }

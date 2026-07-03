@@ -1,4 +1,5 @@
 import React from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { FileText, Download, ArrowLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { COUNTRIES } from '../constants/countries'
@@ -40,6 +41,7 @@ export default function RoadmapPage() {
   }
 
   return (
+    <PageWrapper>
     <div style={{ minHeight: '100vh', background: 'transparent', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
       
       <div style={{ paddingTop: '40px', paddingBottom: '80px', maxWidth: '1000px', margin: '0 auto', paddingLeft: '24px', paddingRight: '24px' }}>
@@ -137,5 +139,6 @@ export default function RoadmapPage() {
         </div>
       </div>
     </div>
+    </PageWrapper>
   )
 }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { useNavigate } from 'react-router-dom'
 import { Search, GraduationCap, MapPin, Wallet, ArrowRight, BookOpen, Layers } from 'lucide-react'
 import { COUNTRIES } from '../constants/countries'
@@ -65,6 +66,7 @@ export default function UniversitiesPage() {
   })
 
   return (
+    <PageWrapper>
     <div style={{
       background: '#f7f5f0',
       minHeight: '100vh',
@@ -319,5 +321,6 @@ export default function UniversitiesPage() {
 
       </div>
     </div>
+    </PageWrapper>
   )
 }

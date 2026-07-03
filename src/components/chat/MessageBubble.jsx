@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 
 function renderMarkdown(text) {
   if (!text) return ''
@@ -159,50 +160,73 @@ export default function MessageBubble({ message }) {
 
   if (isUser) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
-        <div style={{
-          background: 'var(--gradient-main)',
-          color: 'var(--text-inverse, #ffffff)',
-          borderRadius: '18px 18px 4px 18px',
-          padding: '12px 18px',
-          maxWidth: '70%',
-          fontSize: '0.9rem', lineHeight: 1.65,
-          boxShadow: 'var(--shadow-sm)',
-          border: '1px solid var(--border)'
-        }}>
+      <motion.div
+        initial={{ opacity: 0, y: 12, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}
+      >
+        <motion.div
+          whileHover={{ scale: 1.005 }}
+          style={{
+            background: 'var(--gradient-main)',
+            color: 'var(--text-inverse, #ffffff)',
+            borderRadius: '18px 18px 4px 18px',
+            padding: '12px 18px',
+            maxWidth: '70%',
+            fontSize: '0.9rem', lineHeight: 1.65,
+            boxShadow: 'var(--shadow-sm)',
+            border: '1px solid var(--border)'
+          }}
+        >
           {message.content}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     )
   }
 
   return (
-    <div style={{ display: 'flex', gap: 12, marginBottom: 20, alignItems: 'flex-start' }}>
+    <motion.div
+      initial={{ opacity: 0, y: 16, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      style={{ display: 'flex', gap: 12, marginBottom: 20, alignItems: 'flex-start' }}
+    >
       {/* AI Avatar */}
-      <div style={{
-        width: 34, height: 34, borderRadius: '50%',
-        background: 'var(--gradient-main)',
-        flexShrink: 0,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: '0.74rem', color: 'var(--text-inverse, #ffffff)', fontWeight: 800,
-        marginTop: 4,
-        boxShadow: 'var(--shadow-sm)'
-      }}>AI</div>
+      <motion.div
+        initial={{ scale: 0, rotate: -20 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+        style={{
+          width: 34, height: 34, borderRadius: '50%',
+          background: 'var(--gradient-main)',
+          flexShrink: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: '0.74rem', color: 'var(--text-inverse, #ffffff)', fontWeight: 800,
+          marginTop: 4,
+          boxShadow: 'var(--shadow-sm)'
+        }}
+      >AI</motion.div>
 
-      <div style={{
-        background: 'var(--bg-card)',
-        backdropFilter: 'blur(16px)',
-        border: '1px solid var(--border)',
-        borderRadius: '18px 18px 18px 4px',
-        padding: '16px 20px',
-        maxWidth: '78%',
-        boxShadow: 'var(--shadow-md)',
-        color: 'var(--text-primary)',
-      }}>
+      <motion.div
+        whileHover={{ scale: 1.003 }}
+        style={{
+          background: 'var(--bg-card)',
+          backdropFilter: 'blur(16px)',
+          border: '1px solid var(--border)',
+          borderRadius: '18px 18px 18px 4px',
+          padding: '16px 20px',
+          maxWidth: '78%',
+          boxShadow: 'var(--shadow-md)',
+          color: 'var(--text-primary)',
+        }}
+      >
         {/* Copy Button */}
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-          <button
+          <motion.button
             onClick={handleCopy}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             style={{
               background: 'none', border: 'none', cursor: 'pointer',
               fontSize: '0.7rem', color: 'var(--text-tertiary)',
@@ -212,10 +236,10 @@ export default function MessageBubble({ message }) {
             }}
           >
             {copied ? '✓ Copied' : '⎘ Copy'}
-          </button>
+          </motion.button>
         </div>
         {renderMarkdown(message.content)}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

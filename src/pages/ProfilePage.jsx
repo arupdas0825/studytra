@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import PageWrapper from '../components/ui/PageWrapper'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { User, Save, RefreshCw, GraduationCap, MapPin, Globe, Layers } from 'lucide-react'
@@ -71,6 +72,7 @@ export default function ProfilePage() {
   }
 
   return (
+    <PageWrapper>
     <div style={{
       maxWidth: 800,
       margin: '0 auto',
@@ -497,5 +499,6 @@ export default function ProfilePage() {
         @keyframes spin { 100% { transform: rotate(360deg); } }
       `}</style>
     </div>
+    </PageWrapper>
   )
 }

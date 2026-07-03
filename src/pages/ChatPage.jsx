@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Send, RefreshCw, Trash2, ShieldAlert, Sparkles, MessageSquare } from 'lucide-react'
 import { callGroq, parsePlanLock } from '../services/ai/groq'
@@ -629,7 +630,9 @@ export default function ChatPage() {
             )}
 
             {messages.map((m, i) => <MessageBubble key={i} message={m} />)}
-            {loading && messages.length > 0 && <TypingIndicator />}
+            <AnimatePresence>
+              {loading && messages.length > 0 && <TypingIndicator />}
+            </AnimatePresence>
             <div ref={endRef} />
           </div>
 
@@ -686,16 +689,23 @@ export default function ChatPage() {
               gap: 12, 
               alignItems: 'flex-end' 
             }}>
-              <div style={{ 
-                flex: 1, 
-                display: 'flex', 
-                border: `1.5px solid ${input ? '#2563EB' : 'rgba(15, 23, 42, 0.08)'}`,
-                borderRadius: 16, 
-                overflow: 'hidden',
-                background: '#FFFFFF', 
-                transition: 'all 0.2s',
-                boxShadow: input ? '0 4px 20px rgba(37, 99, 235, 0.05)' : '0 2px 10px rgba(15, 23, 42, 0.02)'
-              }}>
+              <motion.div
+                animate={{
+                  boxShadow: input
+                    ? '0 0 0 3px rgba(29,52,97,0.1), 0 4px 20px rgba(29,52,97,0.08)'
+                    : '0 2px 10px rgba(15, 23, 42, 0.02)',
+                  borderColor: input ? '#1d3461' : 'rgba(15, 23, 42, 0.08)'
+                }}
+                transition={{ duration: 0.25 }}
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  border: '1.5px solid rgba(15, 23, 42, 0.08)',
+                  borderRadius: 16,
+                  overflow: 'hidden',
+                  background: '#FFFFFF',
+                }}
+              >
                 <textarea 
                   ref={inputRef} 
                   value={input}
@@ -729,24 +739,35 @@ export default function ChatPage() {
                     e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px' 
                   }}
                 />
-              </div>
-              <button 
+              </motion.div>
+              <motion.button
                 onClick={() => handleSend()} 
-                disabled={loading || !input.trim()} 
+                disabled={loading || !input.trim()}
+                whileHover={input.trim() && !loading ? { scale: 1.08, y: -2 } : {}}
+                whileTap={input.trim() && !loading ? { scale: 0.93 } : {}}
+                animate={{
+                  background: input.trim() && !loading
+                    ? 'linear-gradient(135deg, #1d3461 0%, #2d5498 100%)'
+                    : '#FAFBFD',
+                  boxShadow: input.trim() && !loading
+                    ? '0 4px 14px rgba(29,52,97,0.25)'
+                    : 'none'
+                }}
+                transition={{ duration: 0.2 }}
                 style={{
                   width: 50, height: 50, borderRadius: 16, flexShrink: 0,
-                  background: input.trim() && !loading
-                    ? 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)'
-                    : '#FAFBFD',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transition: 'all 0.2s',
-                  cursor: 'pointer',
+                  cursor: input.trim() && !loading ? 'pointer' : 'not-allowed',
                   border: '1px solid rgba(15, 23, 42, 0.05)',
-                  boxShadow: input.trim() && !loading ? '0 4px 14px rgba(37, 99, 235, 0.15)' : 'none'
                 }}
               >
-                <Send size={16} color={input.trim() && !loading ? '#FFFFFF' : '#94A3B8'} />
-              </button>
+                <motion.div
+                  animate={{ rotate: input.trim() && !loading ? -35 : 0 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                >
+                  <Send size={16} color={input.trim() && !loading ? '#FFFFFF' : '#94A3B8'} />
+                </motion.div>
+              </motion.button>
             </div>
             
             {/* Character Count & Tip footer strip */}
